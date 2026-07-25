@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #0b0b12;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@keyframes holo-sweep {
+  0% {
+    transform: translateX(-120%) translateY(-120%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(120%) translateY(120%) rotate(25deg);
+  }
+}
+
+@keyframes sparkle-pop {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-holo-sweep {
+  animation: holo-sweep 2.2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle-pop 1.6s ease-in-out infinite;
+}
+
+@keyframes pack-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-pack-bounce {
+  animation: pack-bounce 2.4s ease-in-out infinite;
+}
+
+@keyframes new-card-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+  }
+  15%,
+  55% {
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.8);
+  }
+}
+
+.animate-new-card-glow {
+  animation: new-card-glow 1.8s ease-in-out 2;
+}
