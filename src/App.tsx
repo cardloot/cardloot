@@ -3,7 +3,7 @@ import LoginScreen from './components/LoginScreen'
 import BoosterOpeningScreen from './components/BoosterOpeningScreen'
 
 function App() {
-  const { session, loading, signInWithGoogle, signOut } = useAuth()
+  const { session, loading, authError, signInWithGoogle, signOut } = useAuth()
 
   if (loading) {
     return (
@@ -16,7 +16,7 @@ function App() {
   if (!session) {
     return (
       <div className="flex min-h-svh items-center justify-center bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 px-4">
-        <LoginScreen onSignIn={signInWithGoogle} />
+        <LoginScreen onSignIn={signInWithGoogle} authError={authError} />
       </div>
     )
   }

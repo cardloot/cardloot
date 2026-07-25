@@ -1,5 +1,6 @@
 interface LoginScreenProps {
   onSignIn: () => void
+  authError?: string | null
 }
 
 function GoogleIcon() {
@@ -25,7 +26,7 @@ function GoogleIcon() {
   )
 }
 
-export default function LoginScreen({ onSignIn }: LoginScreenProps) {
+export default function LoginScreen({ onSignIn, authError }: LoginScreenProps) {
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-6 rounded-2xl border-2 border-yellow-400/80 bg-gradient-to-b from-indigo-900/60 to-slate-900 p-8 text-center shadow-lg">
       <span className="text-4xl">🎴</span>
@@ -35,6 +36,11 @@ export default function LoginScreen({ onSignIn }: LoginScreenProps) {
           Connecte-toi pour sauvegarder ta collection et tes jetons, sur tous tes appareils.
         </p>
       </div>
+      {authError && (
+        <p className="rounded-lg border border-red-500/50 bg-red-950/50 px-3 py-2 text-xs text-red-300">
+          Échec de la connexion : {authError}
+        </p>
+      )}
       <button
         type="button"
         onClick={onSignIn}
