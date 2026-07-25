@@ -8,3 +8,10 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+interface Window {
+  __earlyHash?: string
+  __earlySearch?: string
+  __storageOk?: boolean
+  __storageError?: string
+}
